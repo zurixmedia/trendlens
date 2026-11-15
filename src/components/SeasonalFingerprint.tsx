@@ -82,7 +82,10 @@ export default function SeasonalFingerprint({
               color: "#e2e8f0",
               fontSize: 12,
             }}
-            formatter={(value: number) => [`${value.toFixed(3)} °C/decade`, "Theil–Sen slope"]}
+            formatter={(value) => [
+              typeof value === "number" ? `${value.toFixed(3)} °C/decade` : String(value),
+              "Theil–Sen slope",
+            ]}
           />
           <ReferenceLine y={0} stroke="#475569" strokeWidth={1} />
           <Bar dataKey="slopePerDecade" radius={[2, 2, 0, 0]}>

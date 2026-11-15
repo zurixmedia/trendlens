@@ -85,11 +85,11 @@ export default function TrendChart({ locationName, trend, color }: TrendChartPro
               color: "#e2e8f0",
               fontSize: 12,
             }}
-            formatter={(value: number, name: string) => [
-              `${value.toFixed(3)} °C`,
+            formatter={(value, name) => [
+              typeof value === "number" ? `${value.toFixed(3)} °C` : String(value),
               name === "observed" ? "Observed mean" : "OLS trend",
             ]}
-            labelFormatter={(label: number) => `Year: ${label}`}
+            labelFormatter={(label) => `Year: ${label}`}
           />
           {/* Mean reference line */}
           {isFinite(overallMean) && (
