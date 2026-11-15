@@ -355,7 +355,7 @@ export default function Dashboard() {
                     temperatures typically exhibit positive autocorrelation, which inflates the
                     Type-I error rate; the true p-value may be larger than reported. A result of
                     p &lt; 0.05 is not proof of trend, and p ≥ 0.05 is not proof that no trend
-                    exists. Kendall's τ quantifies the direction and magnitude of monotonic association.
+                    exists. Kendall&apos;s τ quantifies the direction and magnitude of monotonic association.
                   </p>
                 </div>
                 <div>
@@ -374,7 +374,7 @@ export default function Dashboard() {
                     Annual aggregate cross-check
                   </h3>
                   <p>
-                    Calculated annual means are compared with NASA POWER's month-13 annual aggregate
+                    Calculated annual means are compared with NASA POWER&apos;s month-13 annual aggregate
                     value. Discrepancies beyond 0.05 °C are flagged as warnings and listed above.
                   </p>
                 </div>
@@ -384,7 +384,7 @@ export default function Dashboard() {
             {/* Attribution */}
             <footer className="border-t border-slate-800 pt-6 text-[11px] text-slate-600 space-y-1">
               <p>
-                Data: NASA POWER Project, funded through NASA's Earth Science Directorate Applied
+                Data: NASA POWER Project, funded through NASA&apos;s Earth Science Directorate Applied
                 Science Program.{" "}
                 <a
                   href="https://power.larc.nasa.gov/docs/"
@@ -405,7 +405,7 @@ export default function Dashboard() {
                 </a>
               </p>
               <p>
-                Built for the NASA Space Apps Challenge "Be An Earth System Trend Detective!"
+                Built for the NASA Space Apps Challenge &quot;Be An Earth System Trend Detective!&quot;
                 · TrendLens · Analysis computed at{" "}
                 {new Date(state.analysis.computedAt).toUTCString()}
               </p>
