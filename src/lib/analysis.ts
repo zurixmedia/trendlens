@@ -62,7 +62,7 @@ export interface DashboardAnalysis {
 
 // ─── Core analysis ────────────────────────────────────────────────────────────
 
-function analyseRegion(data: LocationData): RegionAnalysis {
+export function analyseRegion(data: LocationData): RegionAnalysis {
   const annual = data.annual.slice().sort((a, b) => a.year - b.year);
 
   // Pairs for regression: [year, calculatedMean]

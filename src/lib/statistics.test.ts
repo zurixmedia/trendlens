@@ -20,6 +20,7 @@ import {
   perDecade,
 } from "./statistics.js";
 import { parseKey, MISSING_VALUE } from "./nasa-power.js";
+import { isValidCoordinate, formatDisplayName, searchLocations } from "./geocoding.js";
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
@@ -291,6 +292,43 @@ describe("perDecade", () => {
     assertClose(perDecade(0.025), 0.25, 1e-10);
     assertClose(perDecade(-0.01), -0.1, 1e-10);
     assertClose(perDecade(0), 0, 1e-10);
+  });
+});
+
+// ─── geocoding ────────────────────────────────────────────────────────────────
+
+describe("geocoding", () => {
+  it("validates coordinates correctly", () => {
+    assert.equal(isValidCoordinate(6.5244, 3.3792), true);
+    assert.equal(isValidCoordinate(-90, -180), true);
+    assert.equal(isValidCoordinate(90, 180), true);
+    assert.equal(isValidCoordinate(91, 0), false);
+    assert.equal(isValidCoordinate(0, 181), false);
+    assert.equal(isValidCoordinate(NaN, 0), false);
+    assert.equal(isValidCoordinate(0, Infinity), false);
+  });
+
+  it("formats display name properly", () => {
+    assert.equal(
+      formatDisplayName({ name: "Paris", admin1: "Île-de-France", country: "France" }),
+      "Paris, Île-de-France, France",
+    );
+    assert.equal(
+      formatDisplayName({ name: "Singapore", admin1: "Singapore", country: "Singapore" }),
+      "Singapore, Singapore",
+    );
+    assert.equal(
+      formatDisplayName({ name: "Atlantic Ocean" }),
+      "Atlantic Ocean",
+    );
+  });
+
+  it("returns empty results for queries under 2 chars without network call", async () => {
+    const res = await searchLocations("a");
+    assert.equal(res.ok, true);
+    if (res.ok) {
+      assert.deepEqual(res.results, []);
+    }
   });
 });
 
