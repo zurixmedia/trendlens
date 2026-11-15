@@ -116,9 +116,8 @@ export default function GlobalExplorer() {
 
   // Map click handler: sets coordinates from map
   const handleMapClick = useCallback((lat: number, lng: number) => {
-    const defaultName = `Point (${lat > 0 ? lat + "°N" : Math.abs(lat) + "°S"}, ${
-      lng > 0 ? lng + "°E" : Math.abs(lng) + "°W"
-    })`;
+    const defaultName = `Point (${lat > 0 ? lat + "°N" : Math.abs(lat) + "°S"}, ${lng > 0 ? lng + "°E" : Math.abs(lng) + "°W"
+      })`;
     const loc: MapLocation = {
       name: defaultName,
       latitude: lat,
@@ -350,9 +349,7 @@ export default function GlobalExplorer() {
                     setLatInput(e.target.value);
                     const parsed = parseFloat(e.target.value);
                     if (!isNaN(parsed) && parsed >= -90 && parsed <= 90) {
-                      setSelectedLocation((prev) =>
-                        prev ? { ...prev, latitude: parsed } : null,
-                      );
+                      setSelectedLocation((prev) => ({ ...prev, latitude: parsed }));
                     }
                   }}
                   className="w-full px-2.5 py-1.5 bg-slate-950 border border-slate-700 rounded text-xs font-mono text-white focus:outline-none focus:border-amber-500"
@@ -370,9 +367,7 @@ export default function GlobalExplorer() {
                     setLngInput(e.target.value);
                     const parsed = parseFloat(e.target.value);
                     if (!isNaN(parsed) && parsed >= -180 && parsed <= 180) {
-                      setSelectedLocation((prev) =>
-                        prev ? { ...prev, longitude: parsed } : null,
-                      );
+                      setSelectedLocation((prev) => ({ ...prev, longitude: parsed }));
                     }
                   }}
                   className="w-full px-2.5 py-1.5 bg-slate-950 border border-slate-700 rounded text-xs font-mono text-white focus:outline-none focus:border-amber-500"
